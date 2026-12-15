@@ -50,7 +50,9 @@ class DINOv2ReIDAgent:
 
         self.model = torch.hub.load(
             "facebookresearch/dinov2",
-            "dinov2_vitb14"
+            "dinov2_vitb14",
+            trust_repo=True,
+            skip_validation=True
         )
 
         self.model.to(self.device)
