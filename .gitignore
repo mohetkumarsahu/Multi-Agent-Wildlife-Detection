@@ -1,0 +1,65 @@
+@'
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+
+# Model caches
+.cache/
+torch_cache/
+
+# Videos and media
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Generated data
+data/uploads/
+data/outputs/
+data/**/*.jpg
+data/**/*.png
+
+# Re-ID registry and private datasets
+*registry*.json
+*registry*.pkl
+*identity*.pkl
+
+# YOLO generated runs
+runs/
+
+# Generated images
+multi_model_detection_output.jpg
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Encoding UTF8 .gitignore

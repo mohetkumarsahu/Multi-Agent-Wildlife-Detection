@@ -1,0 +1,11 @@
+
+fastapi
+uvicorn[standard]
+langgraph
+pydantic
+python-dotenv
+python-multipart
+pillow
+numpy
+ultralytics
+opencv-python-headless
