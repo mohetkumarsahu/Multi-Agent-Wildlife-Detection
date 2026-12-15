@@ -1,5 +1,4 @@
-
-import os
+﻿import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -16,17 +15,22 @@ def resolve_path(value):
 
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+
 GEMINI_MODEL = os.getenv(
     "GEMINI_MODEL",
     "gemini-3.5-flash-lite"
 )
+
 GEMINI_FALLBACK_MODEL = os.getenv(
     "GEMINI_FALLBACK_MODEL",
     "gemini-2.5-flash"
 )
 
 YOLO_MODEL_PATH = resolve_path(
-    os.getenv("YOLO_MODEL_PATH", "models/wildlife_detector.pt")
+    os.getenv(
+        "YOLO_MODEL_PATH",
+        "models/detection/yolo26n.pt"
+    )
 )
 
 SEGMENTATION_MODEL_PATH = resolve_path(

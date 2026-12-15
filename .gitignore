@@ -63,3 +63,4 @@ multi_model_detection_output.jpg
 .DS_Store
 Thumbs.db
 '@ | Set-Content -Encoding UTF8 .gitignore
+!models/detection/*.pt
