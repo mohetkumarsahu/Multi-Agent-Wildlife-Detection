@@ -116,7 +116,9 @@ class ByteTrackAgent:
             "elephant",
             "rhino",
             "zebra",
-            "leopard"
+            "leopard",
+            "wolf",
+            "dog"
         }
 
         self.id_prefixes = {
@@ -124,12 +126,16 @@ class ByteTrackAgent:
             "buffalo": "BUF",
             "rhino": "RHI",
             "zebra": "ZEB",
-            "leopard": "LEP"
+            "leopard": "LEP",
+            "wolf": "WOL",
+            "dog": "DOG"
         }
 
         self.model_colors = {
             "general_wildlife": (0, 255, 0),
-            "leopard": (255, 0, 0)
+            "leopard": (255, 0, 0),
+            "wolf": (0, 0, 255),
+            "dog": (255, 0, 255)
         }
 
         self._registry_modified = False
@@ -1237,6 +1243,8 @@ class ByteTrackAgent:
         # Reset independent model tracker states.
         self.general_model.predictor = None
         self.leopard_model.predictor = None
+        self.detection_agent.wolf_model.predictor = None
+        self.detection_agent.dog_model.predictor = None
 
         tracks = {}
         frame_detections = []
@@ -1282,9 +1290,29 @@ class ByteTrackAgent:
                     }
                 )
 
+                wolf_detections = self._track_model(
+                    model=self.detection_agent.wolf_model,
+                    frame=frame,
+                    model_name="wolf",
+                    confidence=self.confidence,
+                    image_size=self.image_size,
+                    allowed_species={"wolf"}
+                )
+
+                dog_detections = self._track_model(
+                    model=self.detection_agent.dog_model,
+                    frame=frame,
+                    model_name="dog",
+                    confidence=self.confidence,
+                    image_size=self.image_size,
+                    allowed_species={"dog"}
+                )
+
                 all_detections = (
                     general_detections
                     + leopard_detections
+                    + wolf_detections
+                    + dog_detections
                 )
 
                 current_frame_detections = []

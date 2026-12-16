@@ -10,8 +10,10 @@ class MultiModelDetectionAgent:
         self,
         general_model_path=None,
         leopard_model_path=None,
-        confidence=0.35,
-        image_size=640
+        confidence=0.60,
+        image_size=640,
+        wolf_model_path=None,
+        dog_model_path=None
     ):
         project_root = Path(__file__).resolve().parents[2]
 
@@ -23,6 +25,16 @@ class MultiModelDetectionAgent:
         self.leopard_model_path = Path(
             leopard_model_path
             or project_root / "models" / "detection" / "leopard_detection.pt"
+        )
+
+        self.wolf_model_path = Path(
+            wolf_model_path
+            or project_root / "models" / "detection" / "wolf.pt"
+        )
+
+        self.dog_model_path = Path(
+            dog_model_path
+            or project_root / "models" / "detection" / "dog.pt"
         )
 
         self.confidence = confidence
@@ -38,13 +50,29 @@ class MultiModelDetectionAgent:
                 f"Leopard model not found: {self.leopard_model_path}"
             )
 
+        if not self.wolf_model_path.exists():
+            raise FileNotFoundError(
+                f"Wolf model not found: {self.wolf_model_path}"
+            )
+
+        if not self.dog_model_path.exists():
+            raise FileNotFoundError(
+                f"Dog model not found: {self.dog_model_path}"
+            )
+
         print("Loading general wildlife model...")
         self.general_model = YOLO(str(self.general_model_path))
 
         print("Loading leopard model...")
         self.leopard_model = YOLO(str(self.leopard_model_path))
 
-        print("Both detection models loaded successfully.")
+        print("Loading wolf model...")
+        self.wolf_model = YOLO(str(self.wolf_model_path))
+
+        print("Loading dog model...")
+        self.dog_model = YOLO(str(self.dog_model_path))
+
+        print("All detection models loaded successfully.")
 
     def _run_model(self, model, image_path, model_name):
 
@@ -101,8 +129,23 @@ class MultiModelDetectionAgent:
             "leopard"
         )
 
+        wolf_detections = self._run_model(
+            self.wolf_model,
+            image_path,
+            "wolf"
+        )
+
+        dog_detections = self._run_model(
+            self.dog_model,
+            image_path,
+            "dog"
+        )
+
         all_detections = (
-            general_detections + leopard_detections
+            general_detections
+            + leopard_detections
+            + wolf_detections
+            + dog_detections
         )
 
         # Remove cross-model duplicate detections

@@ -5,11 +5,11 @@ from app.agents.tracking_agent import ByteTrackAgent
 
 
 agent = ByteTrackAgent(
-    confidence=0.35,
+    confidence=0.70,
     image_size=640
 )
 
-VIDEO_PATH = "data/eleleo.mp4"
+VIDEO_PATH = "data/wolftest.mp4"
 
 result = agent.track_video(VIDEO_PATH)
 
